@@ -245,7 +245,7 @@ export const StaggeredMenu = ({
             if (!btn) return;
             colorTweenRef.current?.kill();
             if (changeMenuColorOnOpen) {
-                const targetColor = opening ? openMenuButtonColor : menuButtonColor;
+                const targetColor = opening ? '#000000' : '#000000';
                 colorTweenRef.current = gsap.to(btn, {
                     color: targetColor,
                     delay: 0.18,
@@ -253,7 +253,7 @@ export const StaggeredMenu = ({
                     ease: 'power2.out'
                 });
             } else {
-                gsap.set(btn, { color: menuButtonColor });
+                gsap.set(btn, { color: '#000000' });
             }
         },
         [openMenuButtonColor, menuButtonColor, changeMenuColorOnOpen]
@@ -365,7 +365,7 @@ export const StaggeredMenu = ({
                 })()}
             </div>
             <header className="staggered-menu-header" aria-label="Main navigation header">
-             
+
                 <button
                     ref={toggleBtnRef}
                     className="sm-toggle"

@@ -11,9 +11,9 @@ L.Icon.Default.mergeOptions({
   shadowUrl: "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png",
 });
 
-// Custom dark theme icon
+// Custom elegant theme icon
 const customIcon = L.icon({
-  iconUrl: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2360a5fa' width='32' height='32'%3E%3Cpath d='M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z'/%3E%3C/svg%3E",
+  iconUrl: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%232563eb' width='32' height='32'%3E%3Cpath d='M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z'/%3E%3C/svg%3E",
   iconSize: [32, 32],
   iconAnchor: [16, 32],
   popupAnchor: [0, -32],
@@ -33,8 +33,8 @@ export default function MapComponent({ onLocationSelect, markerPosition, mapCent
         zoomControl: true,
       }).setView([20.5937, 78.9629], 5); // India center
 
-      // Dark theme tiles from CartoDB Dark Matter
-      L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
+      // Light theme tiles from CartoDB Positron
+      L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
         subdomains: "abcd",
         maxZoom: 20,
@@ -66,13 +66,13 @@ export default function MapComponent({ onLocationSelect, markerPosition, mapCent
 
   // Update marker when markerPosition changes
   useEffect(() => {
-  if (mapInstanceRef.current && markerPosition) {
-    if (markerRef.current) {
-      markerRef.current.remove();
-    }
+    if (mapInstanceRef.current && markerPosition) {
+      if (markerRef.current) {
+        markerRef.current.remove();
+      }
 
-    // A more structured, "Blueprint" style readout
-    const popupContent = `
+      // A more structured, "Blueprint" style readout
+      const popupContent = `
       <div class="arch-callout">
         <div class="arch-callout-header">
           <span class="dot"></span> SITE DATA // 001
@@ -96,18 +96,18 @@ export default function MapComponent({ onLocationSelect, markerPosition, mapCent
       </div>
     `;
 
-    markerRef.current = L.marker([markerPosition.lat, markerPosition.lng], {
-      icon: customIcon,
-    })
-      .addTo(mapInstanceRef.current)
-      .bindPopup(popupContent, {
-        offset: [0, -35], 
-        className: 'modern-arch-popup',
-        closeButton: false, // Cleaner look without the 'X'
+      markerRef.current = L.marker([markerPosition.lat, markerPosition.lng], {
+        icon: customIcon,
       })
-      .openPopup();
-  }
-}, [markerPosition]);
+        .addTo(mapInstanceRef.current)
+        .bindPopup(popupContent, {
+          offset: [0, -35],
+          className: 'modern-arch-popup',
+          closeButton: false, // Cleaner look without the 'X'
+        })
+        .openPopup();
+    }
+  }, [markerPosition]);
   return (
     <div className="map-wrapper">
       <div ref={mapRef} className="map-container" />

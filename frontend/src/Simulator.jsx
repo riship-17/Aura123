@@ -55,12 +55,8 @@ export default function Simulator() {
     setSoilData(null);
 
     try {
-      const headers = {
-        "Bypass-Tunnel-Reminder": "true",
-        "ngrok-skip-browser-warning": "true"
-      };
-      const weatherPromise = fetch(`${BACKEND}/weather?lat=${lat}&lon=${lng}`, { headers });
-      const soilPromise = fetch(`${BACKEND}/soil?lat=${lat}&lon=${lng}`, { headers });
+      const weatherPromise = fetch(`${BACKEND}/weather?lat=${lat}&lon=${lng}`);
+      const soilPromise = fetch(`${BACKEND}/soil?lat=${lat}&lon=${lng}`);
 
       const [weatherRes, soilRes] = await Promise.all([weatherPromise, soilPromise]);
 
@@ -160,9 +156,7 @@ export default function Simulator() {
       const response = await fetch(`${BACKEND}/construction-data`, {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
-          'Bypass-Tunnel-Reminder': 'true',
-          'ngrok-skip-browser-warning': 'true'
+          'Content-Type': 'application/json'
         },
         body: JSON.stringify(payload)
       });
