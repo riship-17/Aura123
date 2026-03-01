@@ -1,0 +1,207 @@
+/* ── MapComponent — Light Theme ─────────────────────────────────────── */
+.map-wrapper {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.map-container {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.map-overlay {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.map-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 10px;
+  border: 1px solid #bfdbfe;
+  color: #1d4ed8;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  box-shadow: 0 2px 12px rgba(37, 99, 235, 0.15);
+}
+
+.map-badge-icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* Light Leaflet popups */
+.leaflet-popup-content-wrapper {
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(12px);
+  color: #0f172a;
+  border-radius: 10px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+  border: 1px solid #e2e8f0;
+}
+
+.leaflet-popup-content {
+  margin: 12px 14px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.leaflet-popup-tip {
+  background: rgba(255, 255, 255, 0.98);
+  border: 1px solid #e2e8f0;
+}
+
+.leaflet-container a.leaflet-popup-close-button {
+  color: #64748b;
+  font-size: 20px;
+  padding: 6px 10px;
+}
+
+.leaflet-container a.leaflet-popup-close-button:hover {
+  color: #0f172a;
+}
+
+/* Zoom controls */
+.leaflet-control-zoom {
+  border: none !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12) !important;
+}
+
+.leaflet-control-zoom a {
+  background: rgba(255, 255, 255, 0.96) !important;
+  backdrop-filter: blur(8px);
+  color: #2563eb !important;
+  border: 1px solid #e2e8f0 !important;
+  width: 34px !important;
+  height: 34px !important;
+  line-height: 34px !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  transition: all 0.2s ease !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background: #eff6ff !important;
+  color: #1d4ed8 !important;
+  border-color: #bfdbfe !important;
+}
+
+.leaflet-control-zoom a:first-child {
+  border-radius: 8px 8px 0 0 !important;
+  margin-bottom: 2px !important;
+}
+
+.leaflet-control-zoom a:last-child {
+  border-radius: 0 0 8px 8px !important;
+}
+
+/* Attribution */
+.leaflet-control-attribution {
+  background: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(6px);
+  color: #64748b !important;
+  font-size: 10px !important;
+  padding: 4px 8px !important;
+  border-radius: 6px 0 0 0 !important;
+}
+
+.leaflet-control-attribution a {
+  color: #2563eb !important;
+}
+
+/* Modern arch popup */
+.modern-arch-popup .leaflet-popup-content-wrapper {
+  background: #ffffff;
+  color: #0f172a;
+  border-radius: 0;
+  padding: 0;
+  border: 1px solid #1a1a1a;
+  box-shadow: 6px 6px 0px rgba(0, 0, 0, 0.06);
+}
+
+.modern-arch-popup .leaflet-popup-tip-container {
+  display: none;
+}
+
+.modern-arch-popup .leaflet-popup-content {
+  margin: 0;
+  width: 220px !important;
+}
+
+.arch-callout {
+  font-family: 'Inter', -apple-system, monospace;
+}
+
+.arch-callout-header {
+  background: #0f172a;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 8px 12px;
+  letter-spacing: 2px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.arch-callout-header .dot {
+  width: 6px;
+  height: 6px;
+  background: #2563eb;
+  display: inline-block;
+}
+
+.arch-callout-body {
+  padding: 15px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.data-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.data-group .label {
+  font-size: 9px;
+  color: #94a3b8;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.data-group .value {
+  font-size: 14px;
+  color: #0f172a;
+  font-weight: 600;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.data-divider {
+  height: 1px;
+  background: #f1f5f9;
+  width: 100%;
+}
+
+.arch-callout-footer {
+  font-size: 8px;
+  color: #94a3b8;
+  padding: 6px 12px;
+  border-top: 1px solid #f1f5f9;
+  text-align: right;
+  font-weight: 600;
+}
