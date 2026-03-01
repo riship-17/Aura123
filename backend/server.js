@@ -206,8 +206,9 @@ app.post('/construction-data', async (req, res) => {
                 currentColumn: structure.columnThickness || 200
             };
 
-            console.log("Fetching ML predictions with payload:", mlPayload);
-            const mlResponse = await axios.post('http://127.0.0.1:8000/predict', mlPayload);
+            const mlApiUrl = process.env.ML_API_URL || 'http://127.0.0.1:8000';
+            console.log("Fetching ML predictions with payload from:", mlApiUrl);
+            const mlResponse = await axios.post(`${mlApiUrl}/predict`, mlPayload);
 
             if (mlResponse.data && mlResponse.data.predictions) {
                 ml_predictions = mlResponse.data.predictions;

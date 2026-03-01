@@ -1,0 +1,33 @@
+services:
+  # 1. The Python Machine Learning Pipeline
+  - type: web
+    name: aura-ml-pipeline
+    env: python
+    rootDir: ML_Pipeline
+    buildCommand: "pip install -r requirements.txt && pip install fastapi uvicorn"
+    startCommand: "uvicorn predict_api:app --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.10.0
+
+  # 2. The Node.js Express Backend
+  - type: web
+    name: aura-backend
+    env: node
+    rootDir: backend
+    buildCommand: "npm install"
+    startCommand: "npm start"
+    envVars:
+      - key: NODE_VERSION
+        value: 20.x
+      # Link the Node backend to the ML Pipeline's internal Render URL
+      - key: ML_API_URL
+        fromService:
+          type: web
+          name: aura-ml-pipeline
+          envVarKey: RENDER_INTERNAL_HOSTNAME
+      # These must be set manually in the Render Dashboard
+      - key: MONGO_URI
+        sync: false
+      - key: OPENWEATHER_API_KEY
+        sync: false
